@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kewl Outlook Connector for Creatio — Download</title>
+  <meta name="description" content="Download the Kewl Outlook Connector installer for Creatio." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Kewl Outlook Connector for Creatio</h1>
+      <p class="lead">Connect Microsoft Outlook to Creatio. Download the installer below and run it on your Windows PC.</p>
+    </header>
+
+    <section class="downloads" aria-labelledby="download-heading">
+      <h2 id="download-heading">Download</h2>
+      <p class="version" id="version-line">Loading latest version…</p>
+
+      <a class="download-btn primary"
+         href="https://github.com/Kewl-Consulting/Kewl-Outlook-Connector-Desktop/releases/latest/download/KewlCreatioConnectorBundle.exe">
+        Download installer (recommended)
+      </a>
+      <p class="hint">Includes prerequisites (.NET, VSTO, WebView2). Use this for most users.</p>
+
+      <a class="download-btn secondary"
+         href="https://github.com/Kewl-Consulting/Kewl-Outlook-Connector-Desktop/releases/latest/download/KewlCreatioConnector.Msi.msi">
+        Download MSI only
+      </a>
+      <p class="hint">For IT administrators who deploy with existing prerequisites.</p>
+    </section>
+
+    <section class="steps" aria-labelledby="steps-heading">
+      <h2 id="steps-heading">Install</h2>
+      <ol>
+        <li>Download the installer using the button above.</li>
+        <li>Run the downloaded file and follow the prompts.</li>
+        <li>Restart Outlook, then sign in to Creatio from the connector pane.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <p>Need help? Contact your Kewl Consulting administrator.</p>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var line = document.getElementById('version-line');
+      fetch('https://api.github.com/repos/Kewl-Consulting/Kewl-Outlook-Connector-Desktop/releases/latest')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && data.tag_name) {
+            line.textContent = 'Latest release: ' + data.tag_name.replace(/^v/, '');
+          } else {
+            line.textContent = 'Latest release: see download buttons below';
+          }
+        })
+        .catch(function () {
+          line.textContent = 'Latest release: see download buttons below';
+        });
+    })();
+  </script>
+</body>
+</html>
